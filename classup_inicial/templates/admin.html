@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administração | ClassUp</title>
+    <link rel="stylesheet" href="/static/adimin.css">
+</head>
+<body>
+    <header>
+        <a class="brand" href="/">🎓 Class<span>Up</span></a>
+
+        <nav>
+            <a href="/contatos">Contatos</a>
+
+            <form method="post" action="/logout">
+                <button class="link" type="submit">Sair</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero compact">
+            <p class="tag">PAINEL ADMINISTRATIVO</p>
+            <h1>Olá, {{ usuario.nome }}.</h1>
+            <p>Gerencie a estrutura escolar e os acessos.</p>
+        </section>
+
+        <div class="admin-grid">
+            <section class="panel">
+                <h2>Criar turma</h2>
+
+                <form method="post" action="/admin/turma">
+                    <label>Nome da turma</label>
+                    <input
+                        name="nome"
+                        required
+                        placeholder="Ex.: 1º A"
+                    >
+
+                    <label>Ano letivo</label>
+                    <input
+                        type="number"
+                        name="ano"
+                        min="1"
+                        required
+                        value="2026"
+                    >
+
+                    <button type="submit">Cadastrar turma</button>
+                </form>
+
+                <ul>
+                    {% for t in turmas %}
+                        <li>{{ t.nome }} · {{ t.ano }}</li>
+                    {% else %}
+                        <li class="muted">Nenhuma turma cadastrada.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="panel">
+                <h2>Cadastrar aluno</h2>
+
+                <form method="post" action="/admin/aluno">
+                    <label>Nome</label>
+                    <input name="nome" required>
+
+                    <label>E-mail de acesso</label>
+                    <input type="email" name="email" required>
+
+                    <label>Senha inicial</label>
+                    <input
+                        type="password"
+                        name="senha"
+                        minlength="8"
+                        required
+                    >
+
+                    <label>Matrícula</label>
+                    <input name="matricula" required>
+
+                    <label>Turma</label>
+                    <select name="turma_id" required>
+                        <option value="">Selecione uma turma</option>
+
+                        {% for t in turmas %}
+                            <option value="{{ t.id }}">
+                                {{ t.nome }} — {{ t.ano }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit">Cadastrar aluno</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Cadastrar professor</h2>
+
+                <form method="post" action="/admin/professor">
+                    <label>Nome</label>
+                    <input name="nome" required>
+
+                    <label>E-mail de acesso</label>
+                    <input type="email" name="email" required>
+
+                    <label>Senha inicial</label>
+                    <input
+                        type="password"
+                        name="senha"
+                        minlength="8"
+                        required
+                    >
+
+                    <label>Telefone</label>
+                    <input
+                        name="telefone"
+                        placeholder="Telefone do professor"
+                    >
+
+                    <label>Especialidade (opcional)</label>
+                    <input
+                        name="especialidade"
+                        placeholder="Ex.: Matemática"
+                    >
+
+                    <button type="submit">Cadastrar professor</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Criar disciplina</h2>
+
+                <form method="post" action="/admin/disciplina">
+                    <label>Nome</label>
+                    <input name="nome" required>
+
+                    <label>Carga horária</label>
+                    <input
+                        type="number"
+                        name="carga_horaria"
+                        min="0"
+                        value="0"
+                    >
+
+                    <label>Turma</label>
+                    <select name="turma_id" required>
+                        <option value="">Selecione uma turma</option>
+
+                        {% for t in turmas %}
+                            <option value="{{ t.id }}">
+                                {{ t.nome }} — {{ t.ano }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <label>Professor</label>
+                    <select name="professor_id" required>
+                        <option value="">Selecione um professor</option>
+
+                        {% for p in professores %}
+                            <option value="{{ p.id }}">
+                                {{ p.nome }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit">Cadastrar disciplina</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Turmas e alunos</h2>
+
+                {% for t in turmas %}
+                    <h3>{{ t.nome }} — {{ t.ano }}</h3>
+
+                    <ul>
+                        {% for a in alunos if a.turma_id == t.id %}
+                            <li>
+                                {{ a.nome }} · matrícula {{ a.matricula }}
+                            </li>
+                        {% else %}
+                            <li class="muted">Sem alunos.</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="muted">Nenhuma turma cadastrada.</p>
+                {% endfor %}
+            </section>
+
+            <section class="panel">
+                <h2>Professores</h2>
+
+                <ul>
+                    {% for p in professores %}
+                        <li>
+                            {{ p.nome }} · ID {{ p.id }} · {{ p.email }}
+                            {% if p.especialidade %}
+                                · {{ p.especialidade }}
+                            {% endif %}
+                        </li>
+                    {% else %}
+                        <li class="muted">Nenhum professor cadastrado.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="panel">
+                <h2>Disciplinas</h2>
+
+                <ul>
+                    {% for d in disciplinas %}
+                        <li>
+                            {{ d.nome }} · turma ID {{ d.turma_id }}
+                            · professor ID {{ d.professor_id }}
+                        </li>
+                    {% else %}
+                        <li class="muted">Nenhuma disciplina cadastrada.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

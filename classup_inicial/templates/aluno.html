@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Área do aluno | ClassUp</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <a class="brand" href="/">
+            🎓 Class<span>Up</span>
+        </a>
+
+        <nav>
+            <a href="/contatos">Contatos dos professores</a>
+
+            <form method="post" action="/logout">
+                <button class="link">Sair</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero compact">
+            <p class="tag">ÁREA DO ALUNO</p>
+            <h1>Olá, {{ usuario.nome }}.</h1>
+
+            <p>
+                {% if aluno and aluno.turma %}
+                    Turma: {{ aluno.turma.nome }} — {{ aluno.turma.ano }}
+                {% else %}
+                    Seu cadastro ainda não está vinculado a uma turma.
+                {% endif %}
+            </p>
+        </section>
+
+        <div class="grid">
+            <section class="panel">
+                <h2>Atividades</h2>
+
+                <ul>
+                    {% for a in atividades %}
+                        <li>
+                            <span>
+                                <b>{{ a.titulo }}</b>
+                                <small>
+                                    {{ a.disciplina.nome }} ·
+                                    Prazo: {{ a.prazo or 'Não informado' }}
+                                    <br>
+                                    {{ a.descricao }}
+                                </small>
+                            </span>
+                        </li>
+                    {% else %}
+                        <li>Nenhuma atividade disponível.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="panel">
+                <h2>Minhas notas</h2>
+
+                <ul>
+                    {% for n in notas %}
+                        <li>
+                            <b>{{ n.atividade.titulo }}</b>
+                            <small>
+                                {{ n.atividade.disciplina.nome }} ·
+                                Nota: {{ n.valor }}/10
+                                {{ n.observacao }}
+                            </small>
+                        </li>
+                    {% else %}
+                        <li>Nenhuma nota lançada.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Área do professor | ClassUp</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <a class="brand" href="/">
+            🎓 Class<span>Up</span>
+        </a>
+
+        <nav>
+            <a href="/contatos">Contatos</a>
+
+            <form method="post" action="/logout">
+                <button class="link">Sair</button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero compact">
+            <p class="tag">ÁREA DO PROFESSOR</p>
+            <h1>Olá, {{ usuario.nome }}.</h1>
+            <p>Gerencie atividades e notas das suas disciplinas.</p>
+        </section>
+
+        <div class="grid">
+            <section class="panel">
+                <h2>Minhas disciplinas</h2>
+
+                <ul>
+                    {% for d in disciplinas %}
+                        <li>
+                            {{ d.nome }} ·
+                            {{ d.turma.nome if d.turma else 'Turma não definida' }}
+                        </li>
+                    {% else %}
+                        <li>Nenhuma disciplina vinculada.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="panel">
+                <h2>Criar atividade</h2>
+
+                <form method="post" action="/professor/atividade">
+                    <label for="titulo">Título</label>
+                    <input id="titulo" name="titulo" required>
+
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" name="descricao"></textarea>
+
+                    <label for="prazo">Prazo</label>
+                    <input id="prazo" type="date" name="prazo">
+
+                    <label for="disciplina_id">Disciplina</label>
+                    <select id="disciplina_id" name="disciplina_id" required>
+                        {% for d in disciplinas %}
+                            <option value="{{ d.id }}">
+                                {{ d.nome }} — {{ d.turma.nome }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit">Publicar atividade</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Lançar nota (0 a 10)</h2>
+
+                <form method="post" action="/professor/nota">
+                    <label for="aluno_id">Aluno</label>
+                    <select id="aluno_id" name="aluno_id" required>
+                        {% for a in alunos %}
+                            <option value="{{ a.id }}">
+                                {{ a.nome }} —
+                                {{ a.turma.nome if a.turma else 'Sem turma' }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <label for="atividade_id">Atividade</label>
+                    <select id="atividade_id" name="atividade_id" required>
+                        {% for a in atividades %}
+                            <option value="{{ a.id }}">
+                                {{ a.titulo }} — {{ a.disciplina.nome }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <label for="valor">Nota</label>
+                    <input
+                        id="valor"
+                        type="number"
+                        name="valor"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        required
+                    >
+
+                    <label for="observacao">Observação</label>
+                    <input id="observacao" name="observacao">
+
+                    <button type="submit">Registrar nota</button>
+                </form>
+
+                <p class="muted">
+                    O sistema valida se a atividade e o aluno pertencem à turma/disciplina do professor.
+                </p>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

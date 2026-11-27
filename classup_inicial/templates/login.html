@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar | ClassUp</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <a class="brand" href="/">
+            🎓 Class<span>Up</span>
+        </a>
+
+        <a href="/">Início</a>
+    </header>
+
+    <main class="narrow">
+        <section class="panel">
+            <h1>Entrar no ClassUp</h1>
+
+            {% if erro %}
+                <p class="error">{{ erro }}</p>
+            {% endif %}
+
+            <form method="post" action="/login">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                >
+
+                <label for="senha">Senha</label>
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    required
+                >
+
+                <button type="submit">Entrar</button>
+            </form>
+
+            <p class="muted">
+                O cadastro de contas é feito pela administração.
+            </p>
+        </section>
+    </main>
+</body>
+</html>

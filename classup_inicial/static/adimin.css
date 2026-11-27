@@ -1,0 +1,261 @@
+:root {
+    --admin-bg: #080611;
+    --admin-panel: #151020;
+    --admin-panel-light: #1d162b;
+    --admin-text: #f8f5ff;
+    --admin-muted: #c9bed9;
+    --admin-purple: #b65cff;
+    --admin-purple-dark: #8b3ed1;
+    --admin-border: #49305f;
+    --admin-input: #0e0a18;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at top left, #24103d 0%, transparent 45%),
+        radial-gradient(ellipse at bottom right, #17102b 0%, transparent 40%),
+        var(--admin-bg);
+    color: var(--admin-text);
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 6%;
+    background: rgba(8, 6, 17, 0.92);
+    border-bottom: 1px solid var(--admin-border);
+}
+
+header .brand {
+    color: var(--admin-text);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+header .brand span {
+    color: var(--admin-purple);
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+header a,
+header button {
+    color: var(--admin-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+header a:hover,
+header button:hover {
+    color: var(--admin-purple);
+}
+
+header form {
+    margin: 0;
+}
+
+main {
+    width: min(100% - 32px, 900px);
+    margin: 0 auto;
+    padding: 40px 0 60px;
+}
+
+.hero {
+    padding: 36px;
+    margin-bottom: 28px;
+    border: 1px solid var(--admin-border);
+    border-radius: 22px;
+    background: linear-gradient(135deg, #1c142b, #100c1b);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.hero .tag {
+    color: var(--admin-purple);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.hero h1 {
+    margin: 12px 0;
+    color: var(--admin-text);
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.hero p {
+    color: var(--admin-muted);
+    line-height: 1.6;
+}
+
+.admin-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+.admin-grid .panel {
+    width: 100%;
+    padding: 28px;
+    border: 1px solid var(--admin-border);
+    border-radius: 18px;
+    background: linear-gradient(145deg, var(--admin-panel-light), var(--admin-panel));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.admin-grid .panel h2 {
+    margin: 0 0 22px;
+    padding-bottom: 14px;
+    color: var(--admin-text);
+    border-bottom: 1px solid var(--admin-border);
+    font-size: 1.35rem;
+}
+
+.admin-grid .panel h3 {
+    margin-top: 28px;
+    color: var(--admin-purple);
+}
+
+.admin-grid form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-grid label {
+    margin-top: 8px;
+    color: var(--admin-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.admin-grid input,
+.admin-grid select,
+.admin-grid textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid var(--admin-border);
+    border-radius: 10px;
+    outline: none;
+    background: var(--admin-input);
+    color: var(--admin-text);
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-grid textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.admin-grid input:focus,
+.admin-grid select:focus,
+.admin-grid textarea:focus {
+    border-color: var(--admin-purple);
+    box-shadow: 0 0 0 3px rgba(182, 92, 255, 0.15);
+}
+
+.admin-grid select option {
+    background: var(--admin-input);
+    color: var(--admin-text);
+}
+
+.admin-grid button,
+.admin-grid .btn {
+    align-self: flex-start;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--admin-purple), var(--admin-purple-dark));
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.admin-grid button:hover,
+.admin-grid .btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.admin-grid ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-grid li {
+    padding: 14px 16px;
+    border: 1px solid var(--admin-border);
+    border-radius: 10px;
+    background: rgba(8, 6, 17, 0.45);
+    color: var(--admin-muted);
+    line-height: 1.5;
+}
+
+.admin-grid li strong,
+.admin-grid li b {
+    color: var(--admin-text);
+}
+
+.admin-grid .muted {
+    margin-top: 18px;
+    color: var(--admin-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.admin-grid .error {
+    padding: 12px 14px;
+    border: 1px solid #a83d65;
+    border-radius: 10px;
+    background: rgba(168, 61, 101, 0.12);
+    color: #ffb6ce;
+}
+
+@media (max-width: 600px) {
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px 20px;
+    }
+
+    header nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    main {
+        width: min(100% - 24px, 900px);
+        padding-top: 24px;
+    }
+
+    .hero {
+        padding: 24px;
+    }
+
+    .admin-grid .panel {
+        padding: 20px;
+    }
+
+    .admin-grid button,
+    .admin-grid .btn {
+        width: 100%;
+        align-self: stretch;
+    }
+}

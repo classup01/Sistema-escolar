@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contatos dos professores | ClassUp</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <a class="brand" href="/">
+            🎓 Class<span>Up</span>
+        </a>
+
+        <nav>
+            <a href="/painel">Meu painel</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero compact">
+            <p class="tag">CONTATOS</p>
+            <h1>Professores e disciplinas</h1>
+            <p>Consulte os canais de contato dos professores.</p>
+        </section>
+
+        <div class="grid">
+            {% for p in professores %}
+                <section class="panel">
+                    <h2>{{ p.nome }}</h2>
+                    <p>{{ p.especialidade or 'Professor' }}</p>
+
+                    <p>
+                        E-mail:
+                        <a href="mailto:{{ p.email }}">
+                            {{ p.email or 'Não informado' }}
+                        </a>
+                    </p>
+
+                    <p>
+                        Telefone: {{ p.telefone or 'Não informado' }}
+                    </p>
+
+                    <h3>Disciplinas</h3>
+
+                    <ul>
+                        {% for d in disciplinas if d.professor_id == p.id %}
+                            <li>
+                                {{ d.nome }} —
+                                {{ d.turma.nome if d.turma else '' }}
+                            </li>
+                        {% else %}
+                            <li>Sem disciplina vinculada.</li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% else %}
+                <p>Nenhum professor cadastrado.</p>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
